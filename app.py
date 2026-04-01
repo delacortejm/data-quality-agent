@@ -23,7 +23,10 @@ if not api_key:
 uploaded_file = st.file_uploader("Subí un archivo CSV o Parquet", type=["csv", "parquet"])
 
 if uploaded_file:
-    df = pd.read_csv(uploaded_file)
+    if uploaded_file.name.endswith(".parquet"):
+        df = pd.read_parquet(uploaded_file)
+    else:
+        df = pd.read_csv(uploaded_file)
 
     st.subheader("📋 Preview")
     st.dataframe(df.head(10), use_container_width=True)
@@ -33,10 +36,12 @@ if uploaded_file:
     col2.metric("Columns", len(df.columns))
     col3.metric("Nulls", int(df.isnull().sum().sum()))
 
+    language = st.selectbox("Idioma del reporte", ["Español", "English", "Português", "Français", "Deutsch"])
+
     if st.button("🚀 Ejecutar Análisis de Calidad", type="primary"):
-        with st.spinner("Agent is analyzing your data..."):
+        with st.spinner("El agente está analizando tus datos..."):
             try:
-                report = run_agent(df, api_key)
+                report = run_agent(df, api_key, language)
                 st.subheader("📊 Reporte de Calidad")
                 st.markdown(report)
             except Exception as e:

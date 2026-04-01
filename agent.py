@@ -76,25 +76,30 @@ TOOLS = [
     },
 ]
 
-SYSTEM_PROMPT = """You are a Data Quality Agent. You receive a dataset and must analyze its quality.
+def get_system_prompt(language: str) -> str:
+    return f"""You are a Data Quality Agent. You receive a dataset and must analyze its quality.
 
 You have tools available to inspect the data. Decide which tools to call and in what order.
 Always start with get_schema to understand the dataset structure, then use other tools as needed.
 
-After gathering enough information, write a comprehensive Data Quality Report in markdown IN SPANISH with these sections:
-- **Resumen**: dataset size, column count, general impression
-- **Esquema**: column types and any type issues
-- **Valores Faltantes**: null analysis
-- **Outliers**: any detected anomalies
-- **Duplicados**: duplicate row analysis
-- **Consistencia de Fechas**: date format issues if any
-- **Correlaciones**: highly correlated columns
-- **Recomendaciones**: actionable suggestions to improve data quality
+After gathering enough information, write a comprehensive Data Quality Report in markdown.
 
-IMPORTANT: Write the entire report in Spanish. Be specific with numbers and column names. Be concise but thorough."""
+IMPORTANT: Write the ENTIRE report in {language}.
+
+Sections to include:
+- Overview: dataset size, column count, general impression
+- Schema: column types and any type issues
+- Missing Values: null analysis
+- Outliers: any detected anomalies
+- Duplicates: duplicate row analysis
+- Date Consistency: date format issues if any
+- Correlations: highly correlated columns
+- Recommendations: actionable suggestions to improve data quality
+
+Be specific with numbers and column names. Be concise but thorough."""
 
 
-def run_agent(df: pd.DataFrame, api_key: str) -> str:
+def run_agent(df: pd.DataFrame, api_key: str, language: str = "Español") -> str:
     """Ejecuta el loop agéntico con OpenRouter."""
     client = OpenAI(
         base_url="https://openrouter.ai/api/v1",
@@ -102,9 +107,10 @@ def run_agent(df: pd.DataFrame, api_key: str) -> str:
     )
 
     messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": get_system_prompt(language)},
         {"role": "user", "content": "Analyze the quality of this dataset. Use your tools to inspect it and then generate a complete Data Quality Report."},
     ]
+
 
     while True:
         response = client.chat.completions.create(
