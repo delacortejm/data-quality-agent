@@ -33,11 +33,11 @@ if uploaded_file:
     col2.metric("Columns", len(df.columns))
     col3.metric("Nulls", int(df.isnull().sum().sum()))
 
-    if st.button("🚀 Run Quality Analysis", type="primary"):
+    if st.button("🚀 Ejecutar Análisis de Calidad", type="primary"):
         with st.spinner("Agent is analyzing your data..."):
             try:
                 report = run_agent(df, api_key)
-                st.subheader("📊 Quality Report")
+                st.subheader("📊 Reporte de Calidad")
                 st.markdown(report)
             except Exception as e:
                 st.error(f"Error: {str(e)}")
