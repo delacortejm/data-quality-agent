@@ -20,7 +20,7 @@ if not api_key:
     st.warning("Add your API key in .env or enter it above to continue.")
     st.stop()
 
-uploaded_file = st.file_uploader("Upload a CSV file", type=["csv"])
+uploaded_file = st.file_uploader("Subí un archivo CSV o Parquet", type=["csv", "parquet"])
 
 if uploaded_file:
     df = pd.read_csv(uploaded_file)
