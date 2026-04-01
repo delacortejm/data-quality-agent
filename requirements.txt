@@ -1,4 +1,4 @@
-anthropic
 pandas
+openai
 streamlit
 python-dotenv

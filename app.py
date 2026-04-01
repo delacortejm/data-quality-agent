@@ -11,17 +11,15 @@ st.set_page_config(page_title="Data Quality Agent", page_icon="🔍", layout="wi
 st.title("🔍 Data Quality Agent")
 st.markdown("Upload a CSV file and an AI agent will analyze its quality.")
 
-# API key: primero busca en .env, si no hay pide por UI
-api_key = os.getenv("ANTHROPIC_API_KEY")
+api_key = os.getenv("OPENROUTER_API_KEY")
 
 if not api_key:
-    api_key = st.text_input("Anthropic API Key:", type="password")
+    api_key = st.text_input("OpenRouter API Key:", type="password")
 
 if not api_key:
     st.warning("Add your API key in .env or enter it above to continue.")
     st.stop()
 
-# Upload del archivo
 uploaded_file = st.file_uploader("Upload a CSV file", type=["csv"])
 
 if uploaded_file:
