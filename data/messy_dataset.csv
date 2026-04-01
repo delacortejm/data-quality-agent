@@ -1,0 +1,14 @@
+id,name,email,age,salary,department,hire_date,score
+1,Juan,juan@test.com,28,50000,Engineering,2023-01-15,85
+2,Maria,maria@test.com,35,62000,Marketing,2023-03-20,90
+3,Pedro,,42,58000,Engineering,2023/05/10,78
+4,Ana,ana@test.com,29,51000,Sales,2023-02-28,92
+5,Luis,luis@test.com,999,48000,Marketing,2023-04-15,88
+6,Carla,carla@test.com,31,55000,Engineering,2023-01-15,85
+7,Diego,diego@test.com,27,,Sales,15-06-2023,95
+8,Sofia,sofia@test.com,33,59000,Marketing,2023-07-01,
+9,Miguel,,38,120000,Engineering,2023-08-12,72
+10,Laura,laura@test.com,28,50000,Sales,2023-01-15,85
+1,Juan,juan@test.com,28,50000,Engineering,2023-01-15,85
+11,Roberto,roberto@test.com,-5,53000,HR,2023-09-01,88
+12,Carmen,carmen@test.com,45,61000,,2023-10-15,91
